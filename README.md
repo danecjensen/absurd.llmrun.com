@@ -42,8 +42,27 @@ read and reason about.
 Absurd just needs a single `.sql` file ([`absurd.sql`](sql/absurd.sql)) which
 needs to be applied to a database of your choice.  You can plug it into your
 favorite migration system of choice.  Additionally if that file changes, we
-also release [migrations](sql/migrations) which should make upgrading easy. 
+also release [migrations](sql/migrations) which should make upgrading easy.
 See [[Getting Started]] for a short tutorial.
+
+### Deploy to Supabase
+
+Absurd is fully compatible with Supabase's Postgres environment and can be deployed
+as a single database. This is the easiest way to get started with a managed Postgres
+instance:
+
+```bash
+# Install Supabase CLI
+npm install -g supabase
+
+# Link to your Supabase project
+supabase link --project-ref your-project-ref
+
+# Push migrations to Supabase
+supabase db push
+```
+
+For detailed instructions, see [SUPABASE_DEPLOYMENT.md](SUPABASE_DEPLOYMENT.md).
 
 ## Comparison
 
